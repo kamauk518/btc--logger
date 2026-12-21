@@ -1,3 +1,5 @@
 time_utc,kind,market,start,end,S_ref,S_now,mins_left,model_p_up,bid_up,ask_up,outcomes,fee
 2026-12-21T14:26:26+00:00,daily,Bitcoin Up or Down on December 21?,2026-12-20T17:00:00+00:00,2026-12-21T17:00:00+00:00,46767.57,45080.23,154,0.0024,0.021,0.036,"[""Up"", ""Down""]","{""exponent"": 1, ""rate"": 0.01, ""takerOnly"": true, ""rebateRate"": 0.2}"
 2026-12-21T14:26:26+00:00,4h,"Bitcoin Up or Down - December 21, 8:00AM-12:00PM ET",2026-12-21T13:00:00+00:00,2026-12-21T17:00:00+00:00,45087.770000000004,45080.23,154,0.4854,0.51,0.53,"[""Up"", ""Down""]","{""exponent"": 1, ""rate"": 0.01, ""takerOnly"": true, ""rebateRate"": 0.2}"
+2026-12-21T17:29:05+00:00,daily,Bitcoin Up or Down on December 22?,2026-12-21T17:00:00+00:00,2026-12-22T17:00:00+00:00,45249.16,45035.97,1411,0.412,0.42,0.43,"[""Up"", ""Down""]","{""exponent"": 1, ""rate"": 0.01, ""takerOnly"": true, ""rebateRate"": 0.2}"
+2026-12-21T17:29:05+00:00,4h,"Bitcoin Up or Down - December 21, 12:00PM-4:00PM ET",2026-12-21T17:00:00+00:00,2026-12-21T21:00:00+00:00,45249.16,45035.97,211,0.2789,0.29,0.3,"[""Up"", ""Down""]","{""exponent"": 1, ""rate"": 0.01, ""takerOnly"": true, ""rebateRate"": 0.2}"
