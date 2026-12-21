@@ -1,28 +1,53 @@
-name: log
+
+name: Market Logger
+
 on:
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
+
 permissions:
   contents: write
+
 concurrency:
-  group: logger
+  group: market-logger
   cancel-in-progress: false
+
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pandas numpy requests
-      - run: python logger.py
-      - name: save
+
+      - name: Install dependencies
         run: |
-          git config user.name "logger"
+          python -m pip install --upgrade pip
+          pip install pandas numpy requests
+
+      - name: Run market logger
+        run: python logger.py
+
+      - name: Save market data
+        run: |
+          git config user.name "Market Logger"
           git config user.email "logger@users.noreply.github.com"
-          git add data
-          git commit -m "log" || exit 0
+
+          git add data/
+
+          if git diff --cached --quiet; then
+            echo "No new market data to commit."
+            exit 0
+          fi
+
+          git commit -m "Update market logs $(date -u +'%Y-%m-%d %H:%M UTC')"
           git push
