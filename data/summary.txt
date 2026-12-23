@@ -1,0 +1,17 @@
+read log.csv 214 rows
+rows: 214 | snapshots: 107 | from 12-21 14:26 to 12-23 06:30 UTC
+      entry  kind        ends side  price  edge blocked result    pnl
+12-22 11:00 daily 12-22 17:00   Up   0.66 0.080             Up  0.338
+12-22 11:45    4h 12-22 13:00   No   0.57 0.115           Down  0.428
+12-22 14:15    4h 12-22 17:00   Up   0.58 0.097             Up  0.418
+12-22 19:00    4h 12-22 21:00   Up   0.38 0.081             Up  0.618
+12-22 20:30 daily 12-23 17:00   No   0.20 0.151                   NaN
+12-23 03:00    4h 12-23 05:00   Up   0.37 0.133           Down -0.372
+
+Allowed trades: 6 | settled: 5 | wins: 4 | losses: 1 | pending: 1
+Profit per 1 share each, after fees: 1.43 | staked: 2.56
+  4h - trades: 4 wins: 3 pnl: 1.092
+  daily - trades: 1 wins: 1 pnl: 0.338
+  No - trades: 1 wins: 1 pnl: 0.428
+  Up - trades: 4 wins: 3 pnl: 1.002
+as of 2026-12-23 06:30 UTC
