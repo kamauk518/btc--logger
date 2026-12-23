@@ -126,8 +126,34 @@ def main():
             say(" ", s, "- trades:", len(g), "wins:", int((g["pnl"] > 0).sum()),
                 "pnl:", round(g["pnl"].sum(), 3))
         bl = out[out["blocked"] != ""]
+        if len(done):
+            say("")
+            say("By entry price (allowed, settled):")
+            bins = [0, 0.40, 0.60, 1.01]
+            names = ["under 0.40", "0.40-0.60", "over 0.60"]
+            grp = pd.cut(done["price"], bins, labels=names, right=False)
+            for nm in names:
+                g = done[grp == nm]
+                if len(g):
+                    say(" ", nm, "- trades:", len(g), "wins:", int((g["pnl"] > 0).sum()),
+                        "avg price:", round(g["price"].mean(), 2),
+                        "pnl:", round(g["pnl"].sum(), 3))
+            n = len(done)
+            wins = int((done["pnl"] > 0).sum())
+            exp = float(done["price"].sum())
+            sd = float((done["price"] * (1 - done["price"])).sum() ** 0.5)
+            say("")
+            say("Wins:", wins, "of", n, "| wins implied by prices paid:", round(exp, 2))
+            say("Excess wins:", round(wins - exp, 2), "=", round((wins - exp) / sd, 2),
+                "standard deviations (about 2 or more takes many trades)")
         if len(bl):
-            say("Blocked by rules (not counted):", len(bl))
+            say("")
+            say("Blocked by rules, NOT counted above:", len(bl))
+            for why, g in bl.groupby("blocked"):
+                gs = g.dropna(subset=["pnl"])
+                say(" ", why, "- trades:", len(g), "settled:", len(gs),
+                    "wins:", int((gs["pnl"] > 0).sum()),
+                    "would-be pnl:", round(gs["pnl"].sum(), 3))
     say("as of", now.strftime("%Y-%m-%d %H:%M"), "UTC")
     with open(os.path.join(DATA_DIR, "summary.txt"), "w") as f:
         f.write("\n".join(lines) + "\n")
