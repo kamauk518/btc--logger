@@ -1,0 +1,139 @@
+import os, json
+import requests
+import pandas as pd
+
+DATA_DIR = os.environ.get("DATA_DIR", "data")
+EDGE, MIN_LEFT, MAX_SPREAD, PMIN, PMAX = 0.08, 20, 0.04, 0.10, 0.90
+lines = []
+
+
+def say(*a):
+    s = " ".join(str(x) for x in a)
+    print(s)
+    lines.append(s)
+
+
+def load():
+    parts = []
+    for name in ["colab_log.csv", "log.csv"]:
+        p = os.path.join(DATA_DIR, name)
+        if os.path.exists(p):
+            try:
+                d = pd.read_csv(p)
+                parts.append(d)
+                say("read", name, len(d), "rows")
+            except Exception as e:
+                say("could not read", name, str(e)[:60])
+    if not parts:
+        return None
+    log = pd.concat(parts, ignore_index=True)
+    for c in ["time_utc", "start", "end"]:
+        log[c] = pd.to_datetime(log[c], utc=True)
+    log = log.dropna(subset=["bid_up", "ask_up", "model_p_up"])
+    return log.sort_values("time_utc").reset_index(drop=True)
+
+
+def px_at(dt):
+    k = requests.get("https://data-api.binance.vision/api/v3/klines",
+                     params={"symbol": "BTCUSDT", "interval": "1m",
+                             "startTime": int(dt.timestamp() * 1000),
+                             "limit": 1}, timeout=30).json()
+    return (float(k[0][1]) + float(k[0][4])) / 2
+
+
+def fee_rate(s):
+    try:
+        return float(json.loads(s)["rate"])
+    except Exception:
+        return 0.01
+
+
+def main():
+    log = load()
+    now = pd.Timestamp.now(tz="UTC")
+    if log is None or log.empty:
+        say("no data")
+        return
+    say("rows:", len(log), "| snapshots:", log["time_utc"].nunique(),
+        "| from", log["time_utc"].min().strftime("%m-%d %H:%M"),
+        "to", log["time_utc"].max().strftime("%m-%d %H:%M"), "UTC")
+    ref = {}
+    for _, r in log.iterrows():
+        ref.setdefault((r["kind"], r["start"]), r["S_ref"])
+    cache = {}
+
+    def end_price(kind, end):
+        if (kind, end) in ref:
+            return ref[(kind, end)]
+        if end > now:
+            return None
+        if end not in cache:
+            try:
+                cache[end] = px_at(end)
+            except Exception:
+                cache[end] = None
+        return cache[end]
+
+    seen, rows = set(), []
+    for _, r in log.iterrows():
+        key = (r["market"], r["end"])
+        if key in seen or r["mins_left"] < MIN_LEFT:
+            continue
+        bid, ask, p = float(r["bid_up"]), float(r["ask_up"]), float(r["model_p_up"])
+        if bid - p >= EDGE:
+            side, price, edge = "No", 1 - bid, bid - p
+        elif p - ask >= EDGE:
+            side, price, edge = "Up", ask, p - ask
+        else:
+            continue
+        seen.add(key)
+        why = ""
+        if ask - bid > MAX_SPREAD:
+            why = "spread"
+        elif not (PMIN <= price <= PMAX):
+            why = "price"
+        e = end_price(r["kind"], r["end"])
+        up = None if e is None else int(e >= r["S_ref"])
+        pnl = None
+        if up is not None:
+            win = (up == 1) if side == "Up" else (up == 0)
+            pnl = (1 - price if win else -price) - fee_rate(r.get("fee")) * price * (1 - price)
+        rows.append({"entry": r["time_utc"].strftime("%m-%d %H:%M"),
+                     "kind": r["kind"], "ends": r["end"].strftime("%m-%d %H:%M"),
+                     "side": side, "price": round(price, 2), "edge": round(edge, 3),
+                     "blocked": why,
+                     "result": "" if up is None else ("Up" if up else "Down"),
+                     "pnl": None if pnl is None else round(pnl, 3)})
+    out = pd.DataFrame(rows)
+    if out.empty:
+        say("no signals yet")
+    else:
+        out.to_csv(os.path.join(DATA_DIR, "paper_trades.csv"), index=False)
+        say(out.to_string(index=False))
+        ok = out[out["blocked"] == ""]
+        done = ok.dropna(subset=["pnl"])
+        say("")
+        say("Allowed trades:", len(ok), "| settled:", len(done),
+            "| wins:", int((done["pnl"] > 0).sum()),
+            "| losses:", int((done["pnl"] <= 0).sum()),
+            "| pending:", len(ok) - len(done))
+        say("Profit per 1 share each, after fees:", round(done["pnl"].sum(), 3),
+            "| staked:", round(done["price"].sum(), 2))
+        for k, g in done.groupby("kind"):
+            say(" ", k, "- trades:", len(g), "wins:", int((g["pnl"] > 0).sum()),
+                "pnl:", round(g["pnl"].sum(), 3))
+        for s, g in done.groupby("side"):
+            say(" ", s, "- trades:", len(g), "wins:", int((g["pnl"] > 0).sum()),
+                "pnl:", round(g["pnl"].sum(), 3))
+        bl = out[out["blocked"] != ""]
+        if len(bl):
+            say("Blocked by rules (not counted):", len(bl))
+    say("as of", now.strftime("%Y-%m-%d %H:%M"), "UTC")
+    with open(os.path.join(DATA_DIR, "summary.txt"), "w") as f:
+        f.write("\n".join(lines) + "\n")
+
+
+try:
+    main()
+except Exception as e:
+    print("score failed:", e)
