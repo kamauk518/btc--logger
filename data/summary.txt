@@ -1,6 +1,6 @@
 read colab_log.csv 202 rows
-read log.csv 532 rows
-rows: 731 | snapshots: 367 | from 12-20 15:24 to 12-24 20:45 UTC
+read log.csv 534 rows
+rows: 733 | snapshots: 368 | from 12-20 15:24 to 12-24 21:00 UTC
       entry  kind        ends side  price  edge blocked result    pnl
 12-20 16:09    4h 12-20 17:00   Up   0.32 0.221             Up  0.678
 12-20 20:10    4h 12-20 21:00   No   0.09 0.093   price   Down  0.909
@@ -20,23 +20,23 @@ rows: 731 | snapshots: 367 | from 12-20 15:24 to 12-24 20:45 UTC
 12-24 03:15 daily 12-24 17:00   Up   0.64 0.086             Up  0.358
 12-24 10:30    4h 12-24 13:00   Up   0.75 0.094             Up  0.248
 12-24 14:00    4h 12-24 17:00   No   0.44 0.104             Up -0.442
-12-24 17:45    4h 12-24 21:00   No   0.44 0.084                   NaN
+12-24 17:45    4h 12-24 21:00   No   0.44 0.084           Down  0.558
 
-Allowed trades: 18 | settled: 17 | wins: 11 | losses: 6 | pending: 1
-Profit per 1 share each, after fees: 2.126 | staked: 8.84
-  4h - trades: 13 wins: 8 pnl: 1.264
+Allowed trades: 18 | settled: 18 | wins: 12 | losses: 6 | pending: 0
+Profit per 1 share each, after fees: 2.684 | staked: 9.28
+  4h - trades: 14 wins: 9 pnl: 1.822
   daily - trades: 4 wins: 3 pnl: 0.862
-  No - trades: 8 wins: 5 pnl: 0.854
+  No - trades: 9 wins: 6 pnl: 1.412
   Up - trades: 9 wins: 6 pnl: 1.272
 
 By entry price (allowed, settled):
   under 0.40 - trades: 4 wins: 2 avg price: 0.32 pnl: 0.722
-  0.40-0.60 - trades: 8 wins: 4 avg price: 0.53 pnl: -0.236
+  0.40-0.60 - trades: 9 wins: 5 avg price: 0.52 pnl: 0.322
   over 0.60 - trades: 5 wins: 5 avg price: 0.67 pnl: 1.64
 
-Wins: 11 of 17 | wins implied by prices paid: 8.84
-Excess wins: 2.16 = 1.09 standard deviations (about 2 or more takes many trades)
+Wins: 12 of 18 | wins implied by prices paid: 9.28
+Excess wins: 2.72 = 1.33 standard deviations (about 2 or more takes many trades)
 
 Blocked by rules, NOT counted above: 1
   price - trades: 1 settled: 1 wins: 1 would-be pnl: 0.909
-as of 2026-12-24 20:45 UTC
+as of 2026-12-24 21:00 UTC
