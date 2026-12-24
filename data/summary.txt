@@ -1,6 +1,6 @@
 read colab_log.csv 202 rows
-read log.csv 366 rows
-rows: 567 | snapshots: 284 | from 12-20 15:24 to 12-24 00:45 UTC
+read log.csv 368 rows
+rows: 569 | snapshots: 285 | from 12-20 15:24 to 12-24 01:00 UTC
       entry  kind        ends side  price  edge blocked result    pnl
 12-20 16:09    4h 12-20 17:00   Up   0.32 0.221             Up  0.678
 12-20 20:10    4h 12-20 21:00   No   0.09 0.093   price   Down  0.909
@@ -16,23 +16,23 @@ rows: 567 | snapshots: 284 | from 12-20 15:24 to 12-24 00:45 UTC
 12-22 20:30 daily 12-23 17:00   No   0.20 0.151             Up -0.202
 12-23 03:00    4h 12-23 05:00   Up   0.37 0.133           Down -0.372
 12-23 13:30    4h 12-23 17:00   No   0.49 0.103           Down  0.508
-12-23 22:15    4h 12-24 01:00   Up   0.54 0.086                   NaN
+12-23 22:15    4h 12-24 01:00   Up   0.54 0.086           Down -0.542
 
-Allowed trades: 14 | settled: 13 | wins: 9 | losses: 4 | pending: 1
-Profit per 1 share each, after fees: 2.504 | staked: 6.47
-  4h - trades: 10 wins: 7 pnl: 2.0
+Allowed trades: 14 | settled: 14 | wins: 9 | losses: 5 | pending: 0
+Profit per 1 share each, after fees: 1.962 | staked: 7.01
+  4h - trades: 11 wins: 7 pnl: 1.458
   daily - trades: 3 wins: 2 pnl: 0.504
   No - trades: 7 wins: 5 pnl: 1.296
-  Up - trades: 6 wins: 4 pnl: 1.208
+  Up - trades: 7 wins: 4 pnl: 0.666
 
 By entry price (allowed, settled):
   under 0.40 - trades: 4 wins: 2 avg price: 0.32 pnl: 0.722
-  0.40-0.60 - trades: 6 wins: 4 avg price: 0.54 pnl: 0.748
+  0.40-0.60 - trades: 7 wins: 4 avg price: 0.54 pnl: 0.206
   over 0.60 - trades: 3 wins: 3 avg price: 0.65 pnl: 1.034
 
-Wins: 9 of 13 | wins implied by prices paid: 6.47
-Excess wins: 2.53 = 1.46 standard deviations (about 2 or more takes many trades)
+Wins: 9 of 14 | wins implied by prices paid: 7.01
+Excess wins: 1.99 = 1.1 standard deviations (about 2 or more takes many trades)
 
 Blocked by rules, NOT counted above: 1
   price - trades: 1 settled: 1 wins: 1 would-be pnl: 0.909
-as of 2026-12-24 00:45 UTC
+as of 2026-12-24 01:00 UTC
