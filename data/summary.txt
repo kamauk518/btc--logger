@@ -1,6 +1,6 @@
 read colab_log.csv 202 rows
-read log.csv 500 rows
-rows: 701 | snapshots: 351 | from 12-20 15:24 to 12-24 16:52 UTC
+read log.csv 502 rows
+rows: 703 | snapshots: 352 | from 12-20 15:24 to 12-24 17:00 UTC
       entry  kind        ends side  price  edge blocked result    pnl
 12-20 16:09    4h 12-20 17:00   Up   0.32 0.221             Up  0.678
 12-20 20:10    4h 12-20 21:00   No   0.09 0.093   price   Down  0.909
@@ -9,33 +9,33 @@ rows: 701 | snapshots: 351 | from 12-20 15:24 to 12-24 16:52 UTC
 12-21 05:32    4h 12-21 09:00   No   0.57 0.091           Down  0.428
 12-21 13:22    4h 12-21 17:00   No   0.51 0.086             Up -0.512
 12-22 05:23    4h 12-22 09:00   No   0.59 0.147           Down  0.408
-12-22 10:37 daily 12-22 17:00   Up   0.63 0.119             Up  0.368
 12-22 10:37    4h 12-22 13:00   Up   0.50 0.147           Down -0.502
+12-22 10:37 daily 12-22 17:00   Up   0.63 0.119             Up  0.368
 12-22 14:15    4h 12-22 17:00   Up   0.58 0.097             Up  0.418
 12-22 19:00    4h 12-22 21:00   Up   0.38 0.081             Up  0.618
 12-22 20:30 daily 12-23 17:00   No   0.20 0.151             Up -0.202
 12-23 03:00    4h 12-23 05:00   Up   0.37 0.133           Down -0.372
 12-23 13:30    4h 12-23 17:00   No   0.49 0.103           Down  0.508
 12-23 22:15    4h 12-24 01:00   Up   0.54 0.086           Down -0.542
-12-24 03:15 daily 12-24 17:00   Up   0.64 0.086                   NaN
+12-24 03:15 daily 12-24 17:00   Up   0.64 0.086             Up  0.358
 12-24 10:30    4h 12-24 13:00   Up   0.75 0.094             Up  0.248
-12-24 14:00    4h 12-24 17:00   No   0.44 0.104                   NaN
+12-24 14:00    4h 12-24 17:00   No   0.44 0.104             Up -0.442
 
-Allowed trades: 17 | settled: 15 | wins: 10 | losses: 5 | pending: 2
-Profit per 1 share each, after fees: 2.21 | staked: 7.76
-  4h - trades: 12 wins: 8 pnl: 1.706
-  daily - trades: 3 wins: 2 pnl: 0.504
-  No - trades: 7 wins: 5 pnl: 1.296
-  Up - trades: 8 wins: 5 pnl: 0.914
+Allowed trades: 17 | settled: 17 | wins: 11 | losses: 6 | pending: 0
+Profit per 1 share each, after fees: 2.126 | staked: 8.84
+  4h - trades: 13 wins: 8 pnl: 1.264
+  daily - trades: 4 wins: 3 pnl: 0.862
+  No - trades: 8 wins: 5 pnl: 0.854
+  Up - trades: 9 wins: 6 pnl: 1.272
 
 By entry price (allowed, settled):
   under 0.40 - trades: 4 wins: 2 avg price: 0.32 pnl: 0.722
-  0.40-0.60 - trades: 7 wins: 4 avg price: 0.54 pnl: 0.206
-  over 0.60 - trades: 4 wins: 4 avg price: 0.68 pnl: 1.282
+  0.40-0.60 - trades: 8 wins: 4 avg price: 0.53 pnl: -0.236
+  over 0.60 - trades: 5 wins: 5 avg price: 0.67 pnl: 1.64
 
-Wins: 10 of 15 | wins implied by prices paid: 7.76
-Excess wins: 2.24 = 1.21 standard deviations (about 2 or more takes many trades)
+Wins: 11 of 17 | wins implied by prices paid: 8.84
+Excess wins: 2.16 = 1.09 standard deviations (about 2 or more takes many trades)
 
 Blocked by rules, NOT counted above: 1
   price - trades: 1 settled: 1 wins: 1 would-be pnl: 0.909
-as of 2026-12-24 16:52 UTC
+as of 2026-12-24 17:00 UTC
