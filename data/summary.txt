@@ -1,6 +1,6 @@
 read colab_log.csv 202 rows
-read log.csv 656 rows
-rows: 855 | snapshots: 429 | from 12-20 15:24 to 12-25 11:30 UTC
+read log.csv 658 rows
+rows: 857 | snapshots: 430 | from 12-20 15:24 to 12-25 11:45 UTC
       entry  kind        ends side  price  edge blocked result    pnl
 12-20 16:09    4h 12-20 17:00   Up   0.32 0.221             Up  0.678
 12-20 20:10    4h 12-20 21:00   No   0.09 0.093   price   Down  0.909
@@ -9,8 +9,8 @@ rows: 855 | snapshots: 429 | from 12-20 15:24 to 12-25 11:30 UTC
 12-21 05:32    4h 12-21 09:00   No   0.57 0.091           Down  0.428
 12-21 13:22    4h 12-21 17:00   No   0.51 0.086             Up -0.512
 12-22 05:23    4h 12-22 09:00   No   0.59 0.147           Down  0.408
-12-22 10:37 daily 12-22 17:00   Up   0.63 0.119             Up  0.368
 12-22 10:37    4h 12-22 13:00   Up   0.50 0.147           Down -0.502
+12-22 10:37 daily 12-22 17:00   Up   0.63 0.119             Up  0.368
 12-22 14:15    4h 12-22 17:00   Up   0.58 0.097             Up  0.418
 12-22 19:00    4h 12-22 21:00   Up   0.38 0.081             Up  0.618
 12-22 20:30 daily 12-23 17:00   No   0.20 0.151             Up -0.202
@@ -43,4 +43,4 @@ Excess wins: 3.6 = 1.67 standard deviations (about 2 or more takes many trades)
 
 Blocked by rules, NOT counted above: 1
   price - trades: 1 settled: 1 wins: 1 would-be pnl: 0.909
-as of 2026-12-25 11:30 UTC
+as of 2026-12-25 11:45 UTC
