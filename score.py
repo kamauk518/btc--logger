@@ -149,11 +149,63 @@ def main():
         if len(bl):
             say("")
             say("Blocked by rules, NOT counted above:", len(bl))
+            bd = bl.dropna(subset=["pnl"])
             for why, g in bl.groupby("blocked"):
                 gs = g.dropna(subset=["pnl"])
                 say(" ", why, "- trades:", len(g), "settled:", len(gs),
                     "wins:", int((gs["pnl"] > 0).sum()),
                     "would-be pnl:", round(gs["pnl"].sum(), 3))
+
+    try:
+        lg = log[log["mins_left"] >= MIN_LEFT].copy()
+        lg["bid_up"] = lg["bid_up"].astype(float)
+        lg["ask_up"] = lg["ask_up"].astype(float)
+        lg["model_p_up"] = lg["model_p_up"].astype(float)
+        lg = lg[(lg["ask_up"] - lg["bid_up"]) <= 0.10]
+        lg["mkt"] = (lg["bid_up"] + lg["ask_up"]) / 2
+        res = {}
+        for (kd, en), g in lg.groupby(["kind", "end"]):
+            ep = end_price(kd, en)
+            if ep is not None:
+                res[(kd, en)] = int(ep >= g["S_ref"].iloc[0])
+        lg["up"] = [res.get((k, e)) for k, e in zip(lg["kind"], lg["end"])]
+        lg = lg.dropna(subset=["up"])
+        if len(lg) > 0:
+            lg["me"] = (lg["model_p_up"] - lg["up"]) ** 2
+            lg["ke"] = (lg["mkt"] - lg["up"]) ** 2
+            lg["gap"] = lg["model_p_up"] - lg["mkt"]
+            say("")
+            say("MODEL vs MARKET (all snapshots with 20+ min left, settled windows)")
+            say("Brier score: lower = closer to what happened. 'better' = model beat market.")
+            wd = lg.assign(d=lg["ke"] - lg["me"]).groupby(["kind", "end"])["d"].mean()
+            for label, sub in [("all", wd)] + [(k, wd.xs(k, level=0)) for k in sorted(lg["kind"].unique())]:
+                n = len(sub)
+                if n == 0:
+                    continue
+                part = lg if label == "all" else lg[lg["kind"] == label]
+                m = float(sub.mean())
+                se = float(sub.std() / n ** 0.5) if n > 1 else 0.0
+                z = m / se if se > 0 else 0.0
+                say(" ", label, "- windows:", n, "| model:", round(part["me"].mean(), 4),
+                    "| market:", round(part["ke"].mean(), 4),
+                    "| model better by:", round(m, 4), "(z =", round(z, 2), ")")
+            say("When model and market disagree (gap = model minus market price of Up):")
+            edges = [-1, -0.08, -0.03, 0.03, 0.08, 1]
+            names = ["model 8c+ below", "model 3-8c below", "within 3c",
+                     "model 3-8c above", "model 8c+ above"]
+            lg["bk"] = pd.cut(lg["gap"], edges, labels=names)
+            for nm in names:
+                g = lg[lg["bk"] == nm]
+                if len(g):
+                    say(" ", nm, "- rows:", len(g), "windows:",
+                        g.groupby(["kind", "end"]).ngroups,
+                        "| model says:", round(g["model_p_up"].mean(), 3),
+                        "| market says:", round(g["mkt"].mean(), 3),
+                        "| actual Up rate:", round(g["up"].mean(), 3))
+            say("(rows overlap within a window, so windows are the real sample size)")
+    except Exception as e:
+        say("model-vs-market section failed:", str(e)[:80])
+
     say("as of", now.strftime("%Y-%m-%d %H:%M"), "UTC")
     with open(os.path.join(DATA_DIR, "summary.txt"), "w") as f:
         f.write("\n".join(lines) + "\n")
