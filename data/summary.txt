@@ -1,6 +1,6 @@
 read colab_log.csv 202 rows
-read log.csv 900 rows
-rows: 1096 | snapshots: 551 | from 12-20 15:24 to 12-26 16:45 UTC
+read log.csv 902 rows
+rows: 1098 | snapshots: 552 | from 12-20 15:24 to 12-26 17:00 UTC
       entry  kind        ends side  price  edge blocked result    pnl
 12-20 16:09    4h 12-20 17:00   Up   0.32 0.221             Up  0.678
 12-20 20:10    4h 12-20 21:00   No   0.09 0.093   price   Down  0.909
@@ -28,38 +28,38 @@ rows: 1096 | snapshots: 551 | from 12-20 15:24 to 12-26 16:45 UTC
 12-25 13:15    4h 12-25 17:00   No   0.78 0.083           Down  0.218
 12-25 18:30    4h 12-25 21:00   Up   0.40 0.080           Down -0.402
 12-26 01:15    4h 12-26 05:00   Up   0.42 0.138           Down -0.422
-12-26 05:15 daily 12-26 17:00   Up   0.19 0.081                   NaN
+12-26 05:15 daily 12-26 17:00   Up   0.19 0.081           Down -0.192
 12-26 06:00    4h 12-26 09:00   Up   0.39 0.091             Up  0.608
 12-26 12:15    4h 12-26 13:00   No   0.15 0.164             Up -0.151
 
-Allowed trades: 28 | settled: 27 | wins: 17 | losses: 10 | pending: 1
-Profit per 1 share each, after fees: 2.947 | staked: 14.0
+Allowed trades: 28 | settled: 28 | wins: 17 | losses: 11 | pending: 0
+Profit per 1 share each, after fees: 2.755 | staked: 14.19
   4h - trades: 22 wins: 14 pnl: 2.827
-  daily - trades: 5 wins: 3 pnl: 0.12
+  daily - trades: 6 wins: 3 pnl: -0.072
   No - trades: 12 wins: 8 pnl: 2.027
-  Up - trades: 15 wins: 9 pnl: 0.92
+  Up - trades: 16 wins: 9 pnl: 0.728
 
 By entry price (allowed, settled):
-  under 0.40 - trades: 6 wins: 3 avg price: 0.3 pnl: 1.179
+  under 0.40 - trades: 7 wins: 3 avg price: 0.29 pnl: 0.987
   0.40-0.60 - trades: 12 wins: 6 avg price: 0.49 pnl: 0.046
   over 0.60 - trades: 9 wins: 8 avg price: 0.7 pnl: 1.722
 
-Wins: 17 of 27 | wins implied by prices paid: 14.0
-Excess wins: 3.0 = 1.22 standard deviations (about 2 or more takes many trades)
+Wins: 17 of 28 | wins implied by prices paid: 14.19
+Excess wins: 2.81 = 1.13 standard deviations (about 2 or more takes many trades)
 
 Blocked by rules, NOT counted above: 1
   price - trades: 1 settled: 1 wins: 1 would-be pnl: 0.909
 
 MODEL vs MARKET (all snapshots with 20+ min left, settled windows)
 Brier score: lower = closer to what happened. 'better' = model beat market.
-  all - windows: 41 | model: 0.1399 | market: 0.1426 | model better by: 0.0052 (z = 1.38 )
-  4h - windows: 35 | model: 0.1513 | market: 0.1565 | model better by: 0.006 (z = 1.38 )
-  daily - windows: 6 | model: 0.1273 | market: 0.1273 | model better by: 0.0008 (z = 0.13 )
+  all - windows: 43 | model: 0.1435 | market: 0.1455 | model better by: 0.005 (z = 1.38 )
+  4h - windows: 36 | model: 0.1498 | market: 0.155 | model better by: 0.006 (z = 1.43 )
+  daily - windows: 7 | model: 0.1376 | market: 0.1366 | model better by: -0.0 (z = -0.0 )
 When model and market disagree (gap = model minus market price of Up):
   model 8c+ below - rows: 72 windows: 19 | model says: 0.394 | market says: 0.509 | actual Up rate: 0.417
-  model 3-8c below - rows: 147 windows: 26 | model says: 0.437 | market says: 0.487 | actual Up rate: 0.517
-  within 3c - rows: 413 windows: 40 | model says: 0.547 | market says: 0.546 | actual Up rate: 0.554
-  model 3-8c above - rows: 243 windows: 31 | model says: 0.64 | market says: 0.589 | actual Up rate: 0.708
-  model 8c+ above - rows: 63 windows: 19 | model says: 0.677 | market says: 0.566 | actual Up rate: 0.683
+  model 3-8c below - rows: 157 windows: 28 | model says: 0.433 | market says: 0.482 | actual Up rate: 0.497
+  within 3c - rows: 494 windows: 42 | model says: 0.533 | market says: 0.532 | actual Up rate: 0.484
+  model 3-8c above - rows: 266 windows: 33 | model says: 0.616 | market says: 0.565 | actual Up rate: 0.662
+  model 8c+ above - rows: 64 windows: 20 | model says: 0.671 | market says: 0.56 | actual Up rate: 0.672
 (rows overlap within a window, so windows are the real sample size)
-as of 2026-12-26 16:45 UTC
+as of 2026-12-26 17:00 UTC
