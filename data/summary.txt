@@ -1,6 +1,6 @@
 read colab_log.csv 202 rows
-read log.csv 820 rows
-rows: 1016 | snapshots: 511 | from 12-20 15:24 to 12-26 07:00 UTC
+read log.csv 822 rows
+rows: 1018 | snapshots: 512 | from 12-20 15:24 to 12-26 07:15 UTC
       entry  kind        ends side  price  edge blocked result    pnl
 12-20 16:09    4h 12-20 17:00   Up   0.32 0.221             Up  0.678
 12-20 20:10    4h 12-20 21:00   No   0.09 0.093   price   Down  0.909
@@ -23,8 +23,8 @@ rows: 1016 | snapshots: 511 | from 12-20 15:24 to 12-26 07:00 UTC
 12-24 17:45    4h 12-24 21:00   No   0.44 0.084           Down  0.558
 12-25 03:00    4h 12-25 05:00   No   0.45 0.099           Down  0.548
 12-25 07:30    4h 12-25 09:00   Up   0.67 0.123             Up  0.328
-12-25 10:00 daily 12-25 17:00   Up   0.74 0.092           Down -0.742
 12-25 10:00    4h 12-25 13:00   Up   0.72 0.099             Up  0.278
+12-25 10:00 daily 12-25 17:00   Up   0.74 0.092           Down -0.742
 12-25 13:15    4h 12-25 17:00   No   0.78 0.083           Down  0.218
 12-25 18:30    4h 12-25 21:00   Up   0.40 0.080           Down -0.402
 12-26 01:15    4h 12-26 05:00   Up   0.42 0.138           Down -0.422
@@ -61,4 +61,4 @@ When model and market disagree (gap = model minus market price of Up):
   model 3-8c above - rows: 232 windows: 29 | model says: 0.651 | market says: 0.599 | actual Up rate: 0.694
   model 8c+ above - rows: 61 windows: 18 | model says: 0.684 | market says: 0.572 | actual Up rate: 0.672
 (rows overlap within a window, so windows are the real sample size)
-as of 2026-12-26 07:00 UTC
+as of 2026-12-26 07:15 UTC
