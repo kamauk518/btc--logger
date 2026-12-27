@@ -1,6 +1,6 @@
 read colab_log.csv 202 rows
-read log.csv 1132 rows
-rows: 1328 | snapshots: 667 | from 12-20 15:24 to 12-27 20:45 UTC
+read log.csv 1134 rows
+rows: 1330 | snapshots: 668 | from 12-20 15:24 to 12-27 21:00 UTC
       entry  kind        ends side  price  edge blocked result    pnl
 12-20 16:09    4h 12-20 17:00   Up   0.32 0.221             Up  0.678
 12-20 20:10    4h 12-20 21:00   No   0.09 0.093   price   Down  0.909
@@ -58,14 +58,14 @@ Blocked by rules, NOT counted above: 1
 
 MODEL vs MARKET (all snapshots with 20+ min left, settled windows)
 Brier score: lower = closer to what happened. 'better' = model beat market.
-  all - windows: 50 | model: 0.1509 | market: 0.1511 | model better by: 0.0042 (z = 1.0 )
-  4h - windows: 42 | model: 0.1532 | market: 0.1578 | model better by: 0.0055 (z = 1.11 )
+  all - windows: 51 | model: 0.1572 | market: 0.1573 | model better by: 0.0038 (z = 0.92 )
+  4h - windows: 43 | model: 0.1662 | market: 0.1702 | model better by: 0.005 (z = 1.03 )
   daily - windows: 8 | model: 0.1486 | market: 0.1449 | model better by: -0.0024 (z = -0.45 )
 When model and market disagree (gap = model minus market price of Up):
   model 8c+ below - rows: 90 windows: 22 | model says: 0.387 | market says: 0.499 | actual Up rate: 0.522
-  model 3-8c below - rows: 187 windows: 32 | model says: 0.43 | market says: 0.479 | actual Up rate: 0.551
-  within 3c - rows: 573 windows: 49 | model says: 0.542 | market says: 0.541 | actual Up rate: 0.532
-  model 3-8c above - rows: 292 windows: 39 | model says: 0.628 | market says: 0.576 | actual Up rate: 0.682
+  model 3-8c below - rows: 188 windows: 33 | model says: 0.433 | market says: 0.482 | actual Up rate: 0.548
+  within 3c - rows: 584 windows: 50 | model says: 0.547 | market says: 0.546 | actual Up rate: 0.522
+  model 3-8c above - rows: 296 windows: 40 | model says: 0.629 | market says: 0.577 | actual Up rate: 0.672
   model 8c+ above - rows: 102 windows: 25 | model says: 0.694 | market says: 0.577 | actual Up rate: 0.696
 (rows overlap within a window, so windows are the real sample size)
-as of 2026-12-27 20:45 UTC
+as of 2026-12-27 21:00 UTC
