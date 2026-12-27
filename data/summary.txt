@@ -1,6 +1,6 @@
 read colab_log.csv 202 rows
-read log.csv 962 rows
-rows: 1158 | snapshots: 582 | from 12-20 15:24 to 12-27 00:00 UTC
+read log.csv 964 rows
+rows: 1160 | snapshots: 583 | from 12-20 15:24 to 12-27 00:15 UTC
       entry  kind        ends side  price  edge blocked result    pnl
 12-20 16:09    4h 12-20 17:00   Up   0.32 0.221             Up  0.678
 12-20 20:10    4h 12-20 21:00   No   0.09 0.093   price   Down  0.909
@@ -23,8 +23,8 @@ rows: 1158 | snapshots: 582 | from 12-20 15:24 to 12-27 00:00 UTC
 12-24 17:45    4h 12-24 21:00   No   0.44 0.084           Down  0.558
 12-25 03:00    4h 12-25 05:00   No   0.45 0.099           Down  0.548
 12-25 07:30    4h 12-25 09:00   Up   0.67 0.123             Up  0.328
-12-25 10:00 daily 12-25 17:00   Up   0.74 0.092           Down -0.742
 12-25 10:00    4h 12-25 13:00   Up   0.72 0.099             Up  0.278
+12-25 10:00 daily 12-25 17:00   Up   0.74 0.092           Down -0.742
 12-25 13:15    4h 12-25 17:00   No   0.78 0.083           Down  0.218
 12-25 18:30    4h 12-25 21:00   Up   0.40 0.080           Down -0.402
 12-26 01:15    4h 12-26 05:00   Up   0.42 0.138           Down -0.422
@@ -33,8 +33,9 @@ rows: 1158 | snapshots: 582 | from 12-20 15:24 to 12-27 00:00 UTC
 12-26 12:15    4h 12-26 13:00   No   0.15 0.164             Up -0.151
 12-26 19:45    4h 12-26 21:00   No   0.24 0.100             Up -0.242
 12-26 22:30 daily 12-27 17:00   No   0.61 0.095                   NaN
+12-27 00:15    4h 12-27 01:00   Up   0.40 0.103                   NaN
 
-Allowed trades: 30 | settled: 29 | wins: 17 | losses: 12 | pending: 1
+Allowed trades: 31 | settled: 29 | wins: 17 | losses: 12 | pending: 2
 Profit per 1 share each, after fees: 2.513 | staked: 14.43
   4h - trades: 23 wins: 14 pnl: 2.585
   daily - trades: 6 wins: 3 pnl: -0.072
@@ -64,4 +65,4 @@ When model and market disagree (gap = model minus market price of Up):
   model 3-8c above - rows: 268 windows: 34 | model says: 0.618 | market says: 0.567 | actual Up rate: 0.664
   model 8c+ above - rows: 64 windows: 20 | model says: 0.671 | market says: 0.56 | actual Up rate: 0.672
 (rows overlap within a window, so windows are the real sample size)
-as of 2026-12-27 00:00 UTC
+as of 2026-12-27 00:15 UTC
