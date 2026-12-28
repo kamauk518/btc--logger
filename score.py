@@ -4,6 +4,9 @@ import pandas as pd
 
 DATA_DIR = os.environ.get("DATA_DIR", "data")
 EDGE, MIN_LEFT, MAX_SPREAD, PMIN, PMAX = 0.08, 20, 0.04, 0.10, 0.90
+# FORWARD TEST, fixed in advance. Do not edit these after the start time.
+FWD_START = os.environ.get("FWD_START", "2026-12-28 14:00:00+00:00")
+GAP_MIN, MIN_WINDOWS, MAX_WINDOWS = 0.08, 40, 60
 lines = []
 
 
@@ -203,6 +206,47 @@ def main():
                         "| market says:", round(g["mkt"].mean(), 3),
                         "| actual Up rate:", round(g["up"].mean(), 3))
             say("(rows overlap within a window, so windows are the real sample size)")
+
+            say("")
+            say("FORWARD TEST (set in advance): when the model is 8c+ ABOVE the market,")
+            say("is it closer to reality than the market? Only snapshots after", FWD_START[:16], "UTC count.")
+            fw = lg[(lg["time_utc"] >= pd.Timestamp(FWD_START)) & (lg["gap"] >= GAP_MIN)]
+            if len(fw) == 0:
+                say("  no qualifying snapshots yet")
+            else:
+                wf = fw.groupby(["kind", "end"]).agg(
+                    model=("model_p_up", "mean"), mkt=("mkt", "mean"),
+                    up=("up", "mean"), me=("me", "mean"), ke=("ke", "mean"))
+                nf = len(wf)
+                df_ = wf["ke"] - wf["me"]
+                mf = float(df_.mean())
+                sef = float(df_.std() / nf ** 0.5) if nf > 1 else 0.0
+                zf = mf / sef if sef > 0 else 0.0
+                say("  windows:", nf, "| needed:", MIN_WINDOWS, "(extend once to", MAX_WINDOWS, "if unclear)")
+                say("  model says:", round(wf["model"].mean(), 3),
+                    "| market says:", round(wf["mkt"].mean(), 3),
+                    "| actual Up rate:", round(wf["up"].mean(), 3))
+                say("  model beats market by:", round(mf, 4), "(z =", round(zf, 2), ")")
+                if nf < MIN_WINDOWS:
+                    verdict = "COLLECTING DATA (no verdict before " + str(MIN_WINDOWS) + " windows)"
+                elif nf < MAX_WINDOWS:
+                    if zf >= 2:
+                        verdict = "PASSED at checkpoint (z >= 2)"
+                    elif zf < 1:
+                        verdict = "FAILED at checkpoint (z < 1): drop this idea"
+                    else:
+                        verdict = "UNCLEAR: continue to " + str(MAX_WINDOWS) + " windows, then pass only if z >= 2"
+                else:
+                    verdict = "PASSED (z >= 2)" if zf >= 2 else "FAILED: drop this idea"
+                say("  VERDICT:", verdict)
+            fb = lg[(lg["time_utc"] >= pd.Timestamp(FWD_START)) & (lg["gap"] <= -GAP_MIN)]
+            if len(fb) > 0:
+                wb = fb.groupby(["kind", "end"]).agg(
+                    model=("model_p_up", "mean"), mkt=("mkt", "mean"), up=("up", "mean"))
+                say("  (for information only, not part of the test) model 8c+ BELOW market: windows:",
+                    len(wb), "| model:", round(wb["model"].mean(), 3),
+                    "| market:", round(wb["mkt"].mean(), 3),
+                    "| actual Up rate:", round(wb["up"].mean(), 3))
 
             sp = os.path.join(DATA_DIR, "log_shadow.csv")
             if os.path.exists(sp):
