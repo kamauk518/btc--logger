@@ -233,6 +233,46 @@ def main():
                     paired("me", "tre", "tree beats main model by:")
                     paired("ke", "me", "main model beats market by:")
                     say("  (a negative number means the first one is worse)")
+
+                    def replay(col):
+                        seen2, out2 = set(), []
+                        for _, r in tg.sort_values("time_utc").iterrows():
+                            key = (r["kind"], r["end"])
+                            if key in seen2:
+                                continue
+                            bid, ask, p = float(r["bid_up"]), float(r["ask_up"]), float(r[col])
+                            if bid - p >= EDGE:
+                                side, price = "No", 1 - bid
+                            elif p - ask >= EDGE:
+                                side, price = "Up", ask
+                            else:
+                                continue
+                            seen2.add(key)
+                            if ask - bid > MAX_SPREAD or not (PMIN <= price <= PMAX):
+                                continue
+                            win = (r["up"] == 1) if side == "Up" else (r["up"] == 0)
+                            pnl = (1 - price if win else -price) - fee_rate(r.get("fee")) * price * (1 - price)
+                            out2.append({"entry": r["time_utc"].strftime("%m-%d %H:%M"),
+                                         "kind": r["kind"],
+                                         "ends": r["end"].strftime("%m-%d %H:%M"),
+                                         "side": side, "price": round(price, 2),
+                                         "result": "Up" if r["up"] == 1 else "Down",
+                                         "pnl": round(pnl, 3)})
+                        return out2
+
+                    say("")
+                    say("PAPER TRADES on the same snapshots, same 8c rule (settled only):")
+                    for label, col in (("main model", "model_p_up"), ("tree", "tree_p_up")):
+                        t2 = replay(col)
+                        if t2:
+                            t2df = pd.DataFrame(t2)
+                            say(" ", label, "- trades:", len(t2df),
+                                "wins:", int((t2df["pnl"] > 0).sum()),
+                                "pnl per share:", round(t2df["pnl"].sum(), 3),
+                                "staked:", round(t2df["price"].sum(), 2))
+                            say(t2df.tail(15).to_string(index=False))
+                        else:
+                            say(" ", label, "- no trades yet")
     except Exception as e:
         say("model-vs-market section failed:", str(e)[:80])
 
