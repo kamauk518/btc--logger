@@ -1,6 +1,6 @@
 read colab_log.csv 202 rows
-read log.csv 1290 rows
-rows: 1483 | snapshots: 746 | from 12-20 15:24 to 12-28 15:00 UTC
+read log.csv 1292 rows
+rows: 1485 | snapshots: 747 | from 12-20 15:24 to 12-28 15:15 UTC
       entry  kind        ends side  price  edge blocked result    pnl
 12-20 16:09    4h 12-20 17:00   Up   0.32 0.221             Up  0.678
 12-20 20:10    4h 12-20 21:00   No   0.09 0.093   price   Down  0.909
@@ -76,4 +76,4 @@ When model and market disagree (gap = model minus market price of Up):
 FORWARD TEST (set in advance): when the model is 8c+ ABOVE the market,
 is it closer to reality than the market? Only snapshots after 2026-12-28 14:00 UTC count.
   no qualifying snapshots yet
-as of 2026-12-28 15:00 UTC
+as of 2026-12-28 15:15 UTC
