@@ -203,6 +203,36 @@ def main():
                         "| market says:", round(g["mkt"].mean(), 3),
                         "| actual Up rate:", round(g["up"].mean(), 3))
             say("(rows overlap within a window, so windows are the real sample size)")
+
+            sp = os.path.join(DATA_DIR, "log_shadow.csv")
+            if os.path.exists(sp):
+                sh = pd.read_csv(sp)
+                sh["time_utc"] = pd.to_datetime(sh["time_utc"], utc=True)
+                sh["end"] = pd.to_datetime(sh["end"], utc=True)
+                tg = lg.merge(sh[["time_utc", "kind", "end", "tree_p_up"]],
+                              on=["time_utc", "kind", "end"], how="inner")
+                if len(tg) > 0:
+                    tg["tre"] = (tg["tree_p_up"].astype(float) - tg["up"]) ** 2
+                    say("")
+                    say("SHADOW TEST: binomial tree vs main model vs market (same snapshots)")
+                    nwin = tg.groupby(["kind", "end"]).ngroups
+                    say("  windows:", nwin, "of 60 needed | rows:", len(tg))
+                    say("  Brier - tree:", round(tg["tre"].mean(), 4),
+                        "| main:", round(tg["me"].mean(), 4),
+                        "| market:", round(tg["ke"].mean(), 4))
+
+                    def paired(a, b, label):
+                        d = (tg[a] - tg[b]).groupby([tg["kind"], tg["end"]]).mean()
+                        k = len(d)
+                        m = float(d.mean())
+                        se = float(d.std() / k ** 0.5) if k > 1 else 0.0
+                        z = m / se if se > 0 else 0.0
+                        say(" ", label, round(m, 4), "(z =", round(z, 2), ")")
+
+                    paired("ke", "tre", "tree beats market by:")
+                    paired("me", "tre", "tree beats main model by:")
+                    paired("ke", "me", "main model beats market by:")
+                    say("  (a negative number means the first one is worse)")
     except Exception as e:
         say("model-vs-market section failed:", str(e)[:80])
 
