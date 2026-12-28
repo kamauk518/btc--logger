@@ -1,4 +1,4 @@
-import os, json, time
+import os, json, math, time
 import requests
 import numpy as np
 import pandas as pd
@@ -10,6 +10,7 @@ GAMMA = "https://gamma-api.polymarket.com"
 ET = ZoneInfo("America/New_York")
 DATA = "data/btc_returns.csv"
 OUT = "data/log.csv"
+SHADOW = "data/log_shadow.csv"
 lam = 0.94
 os.makedirs("data", exist_ok=True)
 
@@ -69,6 +70,24 @@ def model_p_up(S_ref, S_now, mins_left, vol_now):
     need = np.log(S_ref / S_now) / (vol_now * np.sqrt(steps))
     p = 1 - np.searchsorted(z, need) / len(z)
     return float(min(max(p, 0.001), 0.999))
+
+
+def tree_p_up(S_ref, S_now, mins_left, vol_now, n_steps=201):
+    # SHADOW MODEL: binomial tree. Same volatility as the main model,
+    # but fixed up/down steps (which behaves like a bell curve).
+    steps15 = max(mins_left / 15, 0.01)
+    sig = vol_now * math.sqrt(steps15 / n_steps)
+    u = math.exp(sig)
+    d = 1.0 / u
+    p = (1 - d) / (u - d)
+    x = math.log(S_ref / S_now) / sig
+    total = 0.0
+    for k in range(n_steps + 1):
+        j = 2 * k - n_steps
+        frac = min(1.0, max(0.0, (j + 1 - x) / 2.0))
+        if frac > 0:
+            total += math.comb(n_steps, k) * p ** k * (1 - p) ** (n_steps - k) * frac
+    return float(min(max(total, 0.001), 0.999))
 
 
 def hr(h):
@@ -154,5 +173,14 @@ for kind, title, start, end in targets(now):
         print(kind, "model:", row["model_p_up"],
               "bid/ask:", row["bid_up"], "/", row["ask_up"],
               "left:", row["mins_left"])
+        try:
+            pt = tree_p_up(S_ref, S_now, ml, vol_now)
+            srow = {"time_utc": row["time_utc"], "kind": kind,
+                    "end": row["end"], "tree_p_up": round(pt, 4)}
+            shead = not os.path.exists(SHADOW)
+            pd.DataFrame([srow]).to_csv(SHADOW, mode="a", header=shead,
+                                        index=False)
+        except Exception as e2:
+            print("shadow skipped:", e2)
     except Exception as e:
         print(kind, "skipped:", e)
