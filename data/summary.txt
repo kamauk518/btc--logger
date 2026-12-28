@@ -1,6 +1,6 @@
 read colab_log.csv 202 rows
-read log.csv 1200 rows
-rows: 1393 | snapshots: 701 | from 12-20 15:24 to 12-28 04:45 UTC
+read log.csv 1202 rows
+rows: 1395 | snapshots: 702 | from 12-20 15:24 to 12-28 05:00 UTC
       entry  kind        ends side  price  edge blocked result    pnl
 12-20 16:09    4h 12-20 17:00   Up   0.32 0.221             Up  0.678
 12-20 20:10    4h 12-20 21:00   No   0.09 0.093   price   Down  0.909
@@ -59,14 +59,14 @@ Blocked by rules, NOT counted above: 1
 
 MODEL vs MARKET (all snapshots with 20+ min left, settled windows)
 Brier score: lower = closer to what happened. 'better' = model beat market.
-  all - windows: 52 | model: 0.1564 | market: 0.1567 | model better by: 0.0041 (z = 1.01 )
-  4h - windows: 44 | model: 0.1642 | market: 0.1686 | model better by: 0.0053 (z = 1.13 )
+  all - windows: 53 | model: 0.1552 | market: 0.1556 | model better by: 0.0042 (z = 1.05 )
+  4h - windows: 45 | model: 0.1618 | market: 0.1663 | model better by: 0.0054 (z = 1.16 )
   daily - windows: 8 | model: 0.1486 | market: 0.1449 | model better by: -0.0024 (z = -0.45 )
 When model and market disagree (gap = model minus market price of Up):
   model 8c+ below - rows: 94 windows: 23 | model says: 0.379 | market says: 0.491 | actual Up rate: 0.5
-  model 3-8c below - rows: 191 windows: 34 | model says: 0.429 | market says: 0.479 | actual Up rate: 0.539
-  within 3c - rows: 592 windows: 51 | model says: 0.543 | market says: 0.542 | actual Up rate: 0.515
+  model 3-8c below - rows: 193 windows: 35 | model says: 0.429 | market says: 0.478 | actual Up rate: 0.534
+  within 3c - rows: 604 windows: 52 | model says: 0.535 | market says: 0.533 | actual Up rate: 0.505
   model 3-8c above - rows: 297 windows: 41 | model says: 0.628 | market says: 0.577 | actual Up rate: 0.67
   model 8c+ above - rows: 102 windows: 25 | model says: 0.694 | market says: 0.577 | actual Up rate: 0.696
 (rows overlap within a window, so windows are the real sample size)
-as of 2026-12-28 04:45 UTC
+as of 2026-12-28 05:00 UTC
