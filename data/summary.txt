@@ -1,6 +1,6 @@
 read colab_log.csv 202 rows
-read log.csv 1468 rows
-rows: 1660 | snapshots: 835 | from 12-20 15:24 to 12-29 12:45 UTC
+read log.csv 1470 rows
+rows: 1662 | snapshots: 836 | from 12-20 15:24 to 12-29 13:00 UTC
       entry  kind        ends side  price  edge blocked result    pnl
 12-20 16:09    4h 12-20 17:00   Up   0.32 0.221             Up  0.678
 12-20 20:10    4h 12-20 21:00   No   0.09 0.093   price   Down  0.909
@@ -67,14 +67,14 @@ Blocked by rules, NOT counted above: 1
 
 MODEL vs MARKET (all snapshots with 20+ min left, settled windows)
 Brier score: lower = closer to what happened. 'better' = model beat market.
-  all - windows: 61 | model: 0.1525 | market: 0.1516 | model better by: 0.0016 (z = 0.43 )
-  4h - windows: 52 | model: 0.1654 | market: 0.1668 | model better by: 0.0023 (z = 0.52 )
+  all - windows: 62 | model: 0.1519 | market: 0.1511 | model better by: 0.0018 (z = 0.47 )
+  4h - windows: 53 | model: 0.1639 | market: 0.1656 | model better by: 0.0025 (z = 0.57 )
   daily - windows: 9 | model: 0.1394 | market: 0.136 | model better by: -0.0022 (z = -0.47 )
 When model and market disagree (gap = model minus market price of Up):
   model 8c+ below - rows: 103 windows: 27 | model says: 0.384 | market says: 0.499 | actual Up rate: 0.544
-  model 3-8c below - rows: 252 windows: 42 | model says: 0.385 | market says: 0.435 | actual Up rate: 0.48
-  within 3c - rows: 709 windows: 60 | model says: 0.5 | market says: 0.5 | actual Up rate: 0.477
-  model 3-8c above - rows: 320 windows: 47 | model says: 0.625 | market says: 0.573 | actual Up rate: 0.641
+  model 3-8c below - rows: 255 windows: 43 | model says: 0.384 | market says: 0.434 | actual Up rate: 0.475
+  within 3c - rows: 721 windows: 61 | model says: 0.496 | market says: 0.496 | actual Up rate: 0.469
+  model 3-8c above - rows: 321 windows: 48 | model says: 0.623 | market says: 0.572 | actual Up rate: 0.639
   model 8c+ above - rows: 115 windows: 30 | model says: 0.701 | market says: 0.585 | actual Up rate: 0.713
 (rows overlap within a window, so windows are the real sample size)
 
@@ -87,11 +87,11 @@ is it closer to reality than the market? Only snapshots after 2026-12-28 14:00 U
   (for information only, not part of the test) model 8c+ BELOW market: windows: 3 | model: 0.417 | market: 0.563 | actual Up rate: 1.0
 
 SHADOW TEST: binomial tree vs main model vs market (same snapshots)
-  windows: 6 of 60 needed | rows: 95
-  Brier - tree: 0.1396 | main: 0.1398 | market: 0.1296
-  tree beats market by: -0.0108 (z = -1.08 )
-  tree beats main model by: 0.0003 (z = 0.07 )
-  main model beats market by: -0.0111 (z = -0.78 )
+  windows: 7 of 60 needed | rows: 111
+  Brier - tree: 0.1336 | main: 0.1331 | market: 0.126
+  tree beats market by: -0.0083 (z = -0.95 )
+  tree beats main model by: -0.0004 (z = -0.09 )
+  main model beats market by: -0.0079 (z = -0.63 )
   (a negative number means the first one is worse)
 
 PAPER TRADES on the same snapshots, same 8c rule (settled only):
@@ -110,4 +110,4 @@ PAPER TRADES on the same snapshots, same 8c rule (settled only):
 12-28 22:30    4h 12-29 01:00   No   0.53     Up -0.532
 12-29 02:00    4h 12-29 05:00   No   0.43     Up -0.432
 12-29 05:30    4h 12-29 09:00   Up   0.45   Down -0.452
-as of 2026-12-29 12:45 UTC
+as of 2026-12-29 13:00 UTC
