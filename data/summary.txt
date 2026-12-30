@@ -1,6 +1,6 @@
 read colab_log.csv 202 rows
-read log.csv 1667 rows
-rows: 1859 | snapshots: 935 | from 12-20 15:24 to 12-30 12:45 UTC
+read log.csv 1669 rows
+rows: 1861 | snapshots: 936 | from 12-20 15:24 to 12-30 13:00 UTC
       entry  kind        ends side  price  edge blocked result    pnl
 12-20 16:09    4h 12-20 17:00   Up   0.32 0.221             Up  0.678
 12-20 20:10    4h 12-20 21:00   No   0.09 0.093   price   Down  0.909
@@ -9,8 +9,8 @@ rows: 1859 | snapshots: 935 | from 12-20 15:24 to 12-30 12:45 UTC
 12-21 05:32    4h 12-21 09:00   No   0.57 0.091           Down  0.428
 12-21 13:22    4h 12-21 17:00   No   0.51 0.086             Up -0.512
 12-22 05:23    4h 12-22 09:00   No   0.59 0.147           Down  0.408
-12-22 10:37    4h 12-22 13:00   Up   0.50 0.147           Down -0.502
 12-22 10:37 daily 12-22 17:00   Up   0.63 0.119             Up  0.368
+12-22 10:37    4h 12-22 13:00   Up   0.50 0.147           Down -0.502
 12-22 14:15    4h 12-22 17:00   Up   0.58 0.097             Up  0.418
 12-22 19:00    4h 12-22 21:00   Up   0.38 0.081             Up  0.618
 12-22 20:30 daily 12-23 17:00   No   0.20 0.151             Up -0.202
@@ -51,57 +51,57 @@ rows: 1859 | snapshots: 935 | from 12-20 15:24 to 12-30 12:45 UTC
 12-29 18:45 daily 12-30 17:00   No   0.61 0.082                   NaN
 12-29 22:45    4h 12-30 01:00   Up   0.71 0.112             Up  0.288
 12-30 01:30    4h 12-30 05:00   Up   0.55 0.103           Down -0.552
-12-30 11:00    4h 12-30 13:00   Up   0.50 0.128                   NaN
+12-30 11:00    4h 12-30 13:00   Up   0.50 0.128           Down -0.502
 
-Allowed trades: 49 | settled: 47 | wins: 25 | losses: 22 | pending: 2
-Profit per 1 share each, after fees: -0.113 | staked: 25.02
-  4h - trades: 39 wins: 22 pnl: 1.283
+Allowed trades: 49 | settled: 48 | wins: 25 | losses: 23 | pending: 1
+Profit per 1 share each, after fees: -0.615 | staked: 25.52
+  4h - trades: 40 wins: 22 pnl: 0.781
   daily - trades: 8 wins: 3 pnl: -1.396
   No - trades: 20 wins: 11 pnl: 0.551
-  Up - trades: 27 wins: 14 pnl: -0.664
+  Up - trades: 28 wins: 14 pnl: -1.166
 
 By entry price (allowed, settled):
   under 0.40 - trades: 8 wins: 3 avg price: 0.28 pnl: 0.745
-  0.40-0.60 - trades: 21 wins: 8 avg price: 0.51 pnl: -2.692
+  0.40-0.60 - trades: 22 wins: 8 avg price: 0.51 pnl: -3.194
   over 0.60 - trades: 18 wins: 14 avg price: 0.67 pnl: 1.834
 
-Wins: 25 of 47 | wins implied by prices paid: 25.02
-Excess wins: -0.02 = -0.01 standard deviations (about 2 or more takes many trades)
+Wins: 25 of 48 | wins implied by prices paid: 25.52
+Excess wins: -0.52 = -0.16 standard deviations (about 2 or more takes many trades)
 
 Blocked by rules, NOT counted above: 1
   price - trades: 1 settled: 1 wins: 1 would-be pnl: 0.909
 
 MODEL vs MARKET (all snapshots with 20+ min left, settled windows)
 Brier score: lower = closer to what happened. 'better' = model beat market.
-  all - windows: 68 | model: 0.1575 | market: 0.1563 | model better by: 0.0011 (z = 0.31 )
-  4h - windows: 58 | model: 0.1601 | market: 0.161 | model better by: 0.0017 (z = 0.41 )
+  all - windows: 69 | model: 0.1577 | market: 0.1564 | model better by: 0.001 (z = 0.27 )
+  4h - windows: 59 | model: 0.1604 | market: 0.161 | model better by: 0.0015 (z = 0.37 )
   daily - windows: 10 | model: 0.1549 | market: 0.1516 | model better by: -0.0023 (z = -0.55 )
 When model and market disagree (gap = model minus market price of Up):
-  model 8c+ below - rows: 137 windows: 30 | model says: 0.333 | market says: 0.453 | actual Up rate: 0.409
-  model 3-8c below - rows: 284 windows: 49 | model says: 0.396 | market says: 0.447 | actual Up rate: 0.454
-  within 3c - rows: 777 windows: 67 | model says: 0.497 | market says: 0.498 | actual Up rate: 0.456
+  model 8c+ below - rows: 138 windows: 31 | model says: 0.332 | market says: 0.452 | actual Up rate: 0.406
+  model 3-8c below - rows: 289 windows: 50 | model says: 0.394 | market says: 0.444 | actual Up rate: 0.446
+  within 3c - rows: 784 windows: 68 | model says: 0.497 | market says: 0.497 | actual Up rate: 0.452
   model 3-8c above - rows: 363 windows: 53 | model says: 0.629 | market says: 0.577 | actual Up rate: 0.581
-  model 8c+ above - rows: 129 windows: 34 | model says: 0.699 | market says: 0.583 | actual Up rate: 0.643
+  model 8c+ above - rows: 132 windows: 35 | model says: 0.696 | market says: 0.579 | actual Up rate: 0.629
 (rows overlap within a window, so windows are the real sample size)
 
 FORWARD TEST (set in advance): when the model is 8c+ ABOVE the market,
 is it closer to reality than the market? Only snapshots after 2026-12-28 14:00 UTC count.
-  windows: 8 | needed: 40 (extend once to 60 if unclear)
-  model says: 0.719 | market says: 0.611 | actual Up rate: 0.5
-  model beats market by: -0.0356 (z = -1.02 )
+  windows: 9 | needed: 40 (extend once to 60 if unclear)
+  model says: 0.697 | market says: 0.589 | actual Up rate: 0.444
+  model beats market by: -0.0442 (z = -1.39 )
   VERDICT: COLLECTING DATA (no verdict before 40 windows)
-  (for information only, not part of the test) model 8c+ BELOW market: windows: 6 | model: 0.306 | market: 0.442 | actual Up rate: 0.5
+  (for information only, not part of the test) model 8c+ BELOW market: windows: 7 | model: 0.296 | market: 0.433 | actual Up rate: 0.429
 
 SHADOW TEST: binomial tree vs main model vs market (same snapshots)
-  windows: 13 of 60 needed | rows: 286
-  Brier - tree: 0.1777 | main: 0.1781 | market: 0.1724
-  tree beats market by: -0.0078 (z = -1.19 )
-  tree beats main model by: -0.0009 (z = -0.28 )
-  main model beats market by: -0.0069 (z = -0.74 )
+  windows: 14 of 60 needed | rows: 302
+  Brier - tree: 0.1778 | main: 0.1779 | market: 0.172
+  tree beats market by: -0.0084 (z = -1.38 )
+  tree beats main model by: -0.0014 (z = -0.46 )
+  main model beats market by: -0.0071 (z = -0.82 )
   (a negative number means the first one is worse)
 
 PAPER TRADES on the same snapshots, same 8c rule (settled only):
-  main model - trades: 10 wins: 5 pnl per share: -1.14 staked: 6.12
+  main model - trades: 11 wins: 5 pnl per share: -1.642 staked: 6.62
       entry  kind        ends side  price result    pnl
 12-28 13:30    4h 12-28 17:00   Up   0.64     Up  0.358
 12-28 19:30    4h 12-28 21:00   No   0.64     Up -0.642
@@ -113,7 +113,8 @@ PAPER TRADES on the same snapshots, same 8c rule (settled only):
 12-29 17:45    4h 12-29 21:00   No   0.59   Down  0.408
 12-29 22:45    4h 12-30 01:00   Up   0.71     Up  0.288
 12-30 01:30    4h 12-30 05:00   Up   0.55   Down -0.552
-  tree - trades: 10 wins: 3 pnl per share: -2.319 staked: 5.3
+12-30 11:00    4h 12-30 13:00   Up   0.50   Down -0.502
+  tree - trades: 11 wins: 3 pnl per share: -2.621 staked: 5.6
       entry  kind        ends side  price result    pnl
 12-28 13:30    4h 12-28 17:00   Up   0.64     Up  0.358
 12-28 13:45 daily 12-28 17:00   No   0.90   Down  0.099
@@ -125,4 +126,5 @@ PAPER TRADES on the same snapshots, same 8c rule (settled only):
 12-29 13:45    4h 12-29 17:00   No   0.64   Down  0.358
 12-29 23:53    4h 12-30 01:00   No   0.21     Up -0.212
 12-30 02:15    4h 12-30 05:00   Up   0.51   Down -0.512
-as of 2026-12-30 12:45 UTC
+12-30 10:45    4h 12-30 13:00   Up   0.30   Down -0.302
+as of 2026-12-30 13:00 UTC
