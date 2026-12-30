@@ -1,6 +1,6 @@
 read colab_log.csv 202 rows
-read log.csv 1747 rows
-rows: 1938 | snapshots: 975 | from 12-20 15:24 to 12-30 22:30 UTC
+read log.csv 1749 rows
+rows: 1940 | snapshots: 976 | from 12-20 15:24 to 12-30 22:45 UTC
       entry  kind        ends side  price  edge blocked result    pnl
 12-20 16:09    4h 12-20 17:00   Up   0.32 0.221             Up  0.678
 12-20 20:10    4h 12-20 21:00   No   0.09 0.093   price   Down  0.909
@@ -132,4 +132,4 @@ PAPER TRADES on the same snapshots, same 8c rule (settled only):
 12-30 10:45 daily 12-30 17:00   Up   0.74     Up  0.258
 12-30 10:45    4h 12-30 13:00   Up   0.30   Down -0.302
 12-30 14:15    4h 12-30 17:00   Up   0.62   Down -0.622
-as of 2026-12-30 22:30 UTC
+as of 2026-12-30 22:45 UTC
