@@ -1,6 +1,6 @@
 read colab_log.csv 202 rows
-read log.csv 1947 rows
-rows: 2136 | snapshots: 1075 | from 12-20 15:24 to 12-31 22:30 UTC
+read log.csv 1949 rows
+rows: 2138 | snapshots: 1076 | from 12-20 15:24 to 12-31 22:45 UTC
       entry  kind        ends side  price  edge blocked result    pnl
 12-20 16:09    4h 12-20 17:00   Up   0.32 0.221             Up  0.678
 12-20 20:10    4h 12-20 21:00   No   0.09 0.093   price   Down  0.909
@@ -44,8 +44,8 @@ rows: 2136 | snapshots: 1075 | from 12-20 15:24 to 12-31 22:30 UTC
 12-28 19:30    4h 12-28 21:00   No   0.64 0.101             Up -0.642
 12-28 22:30    4h 12-29 01:00   No   0.53 0.133             Up -0.532
 12-29 01:15    4h 12-29 05:00   Up   0.66 0.084             Up  0.338
-12-29 05:30    4h 12-29 09:00   Up   0.45 0.105           Down -0.452
 12-29 05:30 daily 12-29 17:00   Up   0.71 0.090           Down -0.712
+12-29 05:30    4h 12-29 09:00   Up   0.45 0.105           Down -0.452
 12-29 13:45    4h 12-29 17:00   No   0.64 0.135           Down  0.358
 12-29 17:45    4h 12-29 21:00   No   0.59 0.096           Down  0.408
 12-29 18:45 daily 12-30 17:00   No   0.61 0.082             Up -0.612
@@ -111,8 +111,8 @@ PAPER TRADES on the same snapshots, same 8c rule (settled only):
   main model - trades: 18 wins: 8 pnl per share: -1.656 staked: 9.62
       entry  kind        ends side  price result    pnl
 12-29 01:15    4h 12-29 05:00   Up   0.66     Up  0.338
-12-29 05:30    4h 12-29 09:00   Up   0.45   Down -0.452
 12-29 05:30 daily 12-29 17:00   Up   0.71   Down -0.712
+12-29 05:30    4h 12-29 09:00   Up   0.45   Down -0.452
 12-29 13:45    4h 12-29 17:00   No   0.64   Down  0.358
 12-29 17:45    4h 12-29 21:00   No   0.59   Down  0.408
 12-29 18:45 daily 12-30 17:00   No   0.61     Up -0.612
@@ -128,8 +128,8 @@ PAPER TRADES on the same snapshots, same 8c rule (settled only):
   tree - trades: 19 wins: 7 pnl per share: -2.357 staked: 9.32
       entry  kind        ends side  price result    pnl
 12-29 02:00    4h 12-29 05:00   No   0.43     Up -0.432
-12-29 05:30    4h 12-29 09:00   Up   0.45   Down -0.452
 12-29 05:30 daily 12-29 17:00   Up   0.71   Down -0.712
+12-29 05:30    4h 12-29 09:00   Up   0.45   Down -0.452
 12-29 13:45    4h 12-29 17:00   No   0.64   Down  0.358
 12-29 23:53    4h 12-30 01:00   No   0.21     Up -0.212
 12-30 02:15    4h 12-30 05:00   Up   0.51   Down -0.512
@@ -142,4 +142,4 @@ PAPER TRADES on the same snapshots, same 8c rule (settled only):
 12-31 10:30    4h 12-31 13:00   Up   0.24     Up  0.758
 12-31 15:15    4h 12-31 17:00   No   0.81   Down  0.188
 12-31 19:30    4h 12-31 21:00   No   0.29     Up -0.292
-as of 2026-12-31 22:30 UTC
+as of 2026-12-31 22:45 UTC
