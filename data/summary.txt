@@ -1,6 +1,6 @@
 read colab_log.csv 202 rows
-read log.csv 1883 rows
-rows: 2074 | snapshots: 1043 | from 12-20 15:24 to 12-31 14:45 UTC
+read log.csv 1885 rows
+rows: 2076 | snapshots: 1044 | from 12-20 15:24 to 12-31 15:00 UTC
       entry  kind        ends side  price  edge blocked result    pnl
 12-20 16:09    4h 12-20 17:00   Up   0.32 0.221             Up  0.678
 12-20 20:10    4h 12-20 21:00   No   0.09 0.093   price   Down  0.909
@@ -57,8 +57,9 @@ rows: 2074 | snapshots: 1043 | from 12-20 15:24 to 12-31 14:45 UTC
 12-31 01:45 daily 12-31 17:00   No   0.10 0.086   price           NaN
 12-31 06:30    4h 12-31 09:00   Up   0.30 0.081           Down -0.302
 12-31 12:30    4h 12-31 13:00   Up   0.19 0.098             Up  0.808
+12-31 15:00    4h 12-31 17:00   No   0.73 0.100                   NaN
 
-Allowed trades: 53 | settled: 53 | wins: 27 | losses: 26 | pending: 0
+Allowed trades: 54 | settled: 53 | wins: 27 | losses: 26 | pending: 1
 Profit per 1 share each, after fees: -0.695 | staked: 27.59
   4h - trades: 44 wins: 24 pnl: 1.313
   daily - trades: 9 wins: 3 pnl: -2.008
@@ -140,4 +141,4 @@ PAPER TRADES on the same snapshots, same 8c rule (settled only):
 12-31 01:00    4h 12-31 05:00   Up   0.48     Up  0.518
 12-31 06:30    4h 12-31 09:00   Up   0.30   Down -0.302
 12-31 10:30    4h 12-31 13:00   Up   0.24     Up  0.758
-as of 2026-12-31 14:45 UTC
+as of 2026-12-31 15:00 UTC
