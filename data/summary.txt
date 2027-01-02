@@ -1,6 +1,6 @@
 read colab_log.csv 202 rows
-read log.csv 2269 rows
-rows: 2455 | snapshots: 1236 | from 12-20 15:24 to 01-02 13:15 UTC
+read log.csv 2271 rows
+rows: 2457 | snapshots: 1237 | from 12-20 15:24 to 01-02 13:30 UTC
       entry  kind        ends side  price  edge blocked result    pnl
 12-20 16:09    4h 12-20 17:00   Up   0.32 0.221             Up  0.678
 12-20 20:10    4h 12-20 21:00   No   0.09 0.093   price   Down  0.909
@@ -151,4 +151,4 @@ PAPER TRADES on the same snapshots, same 8c rule (settled only):
 01-01 18:15    4h 01-01 21:00   No   0.52   Down  0.478
 01-02 07:15    4h 01-02 09:00   Up   0.43   Down -0.432
 01-02 12:30    4h 01-02 13:00   No   0.14     Up -0.141
-as of 2027-01-02 13:15 UTC
+as of 2027-01-02 13:30 UTC
