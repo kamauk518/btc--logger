@@ -1,6 +1,6 @@
 read colab_log.csv 202 rows
-read log.csv 2165 rows
-rows: 2351 | snapshots: 1184 | from 12-20 15:24 to 01-02 00:45 UTC
+read log.csv 2167 rows
+rows: 2353 | snapshots: 1185 | from 12-20 15:24 to 01-02 01:00 UTC
       entry  kind        ends side  price  edge blocked result    pnl
 12-20 16:09    4h 12-20 17:00   Up   0.32 0.221             Up  0.678
 12-20 20:10    4h 12-20 21:00   No   0.09 0.093   price   Down  0.909
@@ -9,8 +9,8 @@ rows: 2351 | snapshots: 1184 | from 12-20 15:24 to 01-02 00:45 UTC
 12-21 05:32    4h 12-21 09:00   No   0.57 0.091           Down  0.428
 12-21 13:22    4h 12-21 17:00   No   0.51 0.086             Up -0.512
 12-22 05:23    4h 12-22 09:00   No   0.59 0.147           Down  0.408
-12-22 10:37    4h 12-22 13:00   Up   0.50 0.147           Down -0.502
 12-22 10:37 daily 12-22 17:00   Up   0.63 0.119             Up  0.368
+12-22 10:37    4h 12-22 13:00   Up   0.50 0.147           Down -0.502
 12-22 14:15    4h 12-22 17:00   Up   0.58 0.097             Up  0.418
 12-22 19:00    4h 12-22 21:00   Up   0.38 0.081             Up  0.618
 12-22 20:30 daily 12-23 17:00   No   0.20 0.151             Up -0.202
@@ -44,8 +44,8 @@ rows: 2351 | snapshots: 1184 | from 12-20 15:24 to 01-02 00:45 UTC
 12-28 19:30    4h 12-28 21:00   No   0.64 0.101             Up -0.642
 12-28 22:30    4h 12-29 01:00   No   0.53 0.133             Up -0.532
 12-29 01:15    4h 12-29 05:00   Up   0.66 0.084             Up  0.338
-12-29 05:30 daily 12-29 17:00   Up   0.71 0.090           Down -0.712
 12-29 05:30    4h 12-29 09:00   Up   0.45 0.105           Down -0.452
+12-29 05:30 daily 12-29 17:00   Up   0.71 0.090           Down -0.712
 12-29 13:45    4h 12-29 17:00   No   0.64 0.135           Down  0.358
 12-29 17:45    4h 12-29 21:00   No   0.59 0.096           Down  0.408
 12-29 18:45 daily 12-30 17:00   No   0.61 0.082             Up -0.612
@@ -86,14 +86,14 @@ Blocked by rules, NOT counted above: 2
 
 MODEL vs MARKET (all snapshots with 20+ min left, settled windows)
 Brier score: lower = closer to what happened. 'better' = model beat market.
-  all - windows: 86 | model: 0.175 | market: 0.1696 | model better by: -0.0029 (z = -0.72 )
-  4h - windows: 73 | model: 0.1739 | market: 0.171 | model better by: -0.0022 (z = -0.48 )
+  all - windows: 87 | model: 0.174 | market: 0.1686 | model better by: -0.0029 (z = -0.73 )
+  4h - windows: 74 | model: 0.1718 | market: 0.1689 | model better by: -0.0022 (z = -0.49 )
   daily - windows: 13 | model: 0.176 | market: 0.1683 | model better by: -0.0065 (z = -1.56 )
 When model and market disagree (gap = model minus market price of Up):
   model 8c+ below - rows: 191 windows: 41 | model says: 0.345 | market says: 0.472 | actual Up rate: 0.403
   model 3-8c below - rows: 405 windows: 63 | model says: 0.437 | market says: 0.489 | actual Up rate: 0.551
-  within 3c - rows: 1005 windows: 85 | model says: 0.529 | market says: 0.53 | actual Up rate: 0.483
-  model 3-8c above - rows: 421 windows: 65 | model says: 0.636 | market says: 0.584 | actual Up rate: 0.568
+  within 3c - rows: 1019 windows: 86 | model says: 0.523 | market says: 0.524 | actual Up rate: 0.476
+  model 3-8c above - rows: 422 windows: 66 | model says: 0.635 | market says: 0.583 | actual Up rate: 0.566
   model 8c+ above - rows: 193 windows: 44 | model says: 0.719 | market says: 0.604 | actual Up rate: 0.513
 (rows overlap within a window, so windows are the real sample size)
 
@@ -106,11 +106,11 @@ is it closer to reality than the market? Only snapshots after 2026-12-28 14:00 U
   (for information only, not part of the test) model 8c+ BELOW market: windows: 17 | model: 0.352 | market: 0.487 | actual Up rate: 0.471
 
 SHADOW TEST: binomial tree vs main model vs market (same snapshots)
-  windows: 31 of 60 needed | rows: 811
-  Brier - tree: 0.2088 | main: 0.2125 | market: 0.1984
-  tree beats market by: -0.0109 (z = -1.64 )
-  tree beats main model by: 0.0024 (z = 0.88 )
-  main model beats market by: -0.0133 (z = -1.62 )
+  windows: 32 of 60 needed | rows: 826
+  Brier - tree: 0.2054 | main: 0.209 | market: 0.1951
+  tree beats market by: -0.0106 (z = -1.66 )
+  tree beats main model by: 0.0023 (z = 0.87 )
+  main model beats market by: -0.0129 (z = -1.62 )
   (a negative number means the first one is worse)
 
 PAPER TRADES on the same snapshots, same 8c rule (settled only):
@@ -148,4 +148,4 @@ PAPER TRADES on the same snapshots, same 8c rule (settled only):
 01-01 12:30    4h 01-01 13:00   Up   0.66   Down -0.662
 01-01 13:45    4h 01-01 17:00   Up   0.69   Down -0.692
 01-01 18:15    4h 01-01 21:00   No   0.52   Down  0.478
-as of 2027-01-02 00:45 UTC
+as of 2027-01-02 01:00 UTC
